@@ -78,6 +78,8 @@ h1, h2, h3, h4 {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.32;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 p { margin: 0; }
@@ -1075,32 +1077,33 @@ p { margin: 0; }
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: toc;
 }
 .toc.is-collapsed .toc__list { display: none; }
-.toc__list li { counter-increment: toc; }
 .toc__list a {
   display: block;
-  padding: 6px 0 6px 26px;
+  padding: 6px 0 6px 15px;
   position: relative;
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--slate);
   border-radius: 6px;
+  word-break: keep-all;
 }
 .toc__list a::before {
-  content: counter(toc) ".";
+  content: "";
   position: absolute;
-  left: 0;
-  color: var(--slate-3);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+  left: 3px;
+  top: 1.05em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line-2);
 }
 .toc__list a:hover { color: var(--ink); }
 .toc__list a.is-active { color: var(--copper-d); font-weight: 700; }
-.toc__list a.is-active::before { color: var(--copper); }
-.toc__list li.toc--h3 a { padding-left: 40px; font-size: 12.5px; }
-.toc__list li.toc--h3 a::before { left: 14px; }
+.toc__list a.is-active::before { background: var(--copper); }
+.toc__list li.toc--h3 a { padding-left: 28px; font-size: 12.5px; }
+.toc__list li.toc--h3 a::before { left: 15px; width: 3px; height: 3px; }
 
 .side-cta {
   padding: 20px;
@@ -1378,6 +1381,7 @@ p { margin: 0; }
   transition: border-color 0.15s ease;
 }
 .post-nav__item:hover { border-color: var(--line-2); }
+.post-nav__item:only-child { grid-column: 1 / -1; }
 .post-nav__item--next { text-align: right; }
 .post-nav__label { font-size: 12px; color: var(--slate-3); }
 .post-nav__item strong { font-size: 14.5px; line-height: 1.5; font-weight: 600; }
@@ -1454,7 +1458,7 @@ p { margin: 0; }
     top: var(--header-h);
     right: 0;
     z-index: 95;
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -1465,11 +1469,16 @@ p { margin: 0; }
     background: #fbf9f5;
     border-left: 1px solid var(--line);
     box-shadow: -18px 0 40px -30px rgba(17, 26, 46, 0.5);
-    transform: translateX(102%);
-    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
   }
-  body.nav-open .site-nav { transform: translateX(0); }
+  body.nav-open .site-nav {
+    display: flex;
+    animation: nav-in 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes nav-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
 
   .site-nav__list {
     flex-direction: column;
