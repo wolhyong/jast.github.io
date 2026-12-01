@@ -87,10 +87,9 @@
       });
 
       function setActive() {
-        var pos = window.scrollY + 130;
         var idx = -1;
         targets.forEach(function (el, i) {
-          if (el && el.offsetTop <= pos) idx = i;
+          if (el && el.getBoundingClientRect().top <= 140) idx = i;
         });
         links.forEach(function (a, i) {
           a.classList.toggle("is-active", i === idx);

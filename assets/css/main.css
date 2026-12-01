@@ -1047,6 +1047,8 @@ p { margin: 0; }
 
 /* 목차 */
 .toc {
+  max-height: calc(100vh - var(--header-h) - 48px);
+  overflow-y: auto;
   padding: 20px 20px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1163,6 +1165,14 @@ p { margin: 0; }
 }
 .prose > ul > li, .prose > ol > li { margin-bottom: 0.5em; }
 .prose > ul > li::marker, .prose > ol > li::marker { color: var(--copper); }
+.prose li.task-list-item { list-style: none; margin-left: -1.2em; }
+.prose input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0 8px 0 0;
+  vertical-align: -2px;
+  accent-color: var(--copper);
+}
 .prose strong { font-weight: 700; color: var(--ink); }
 .prose a:not(.btn) {
   color: var(--copper-d);
