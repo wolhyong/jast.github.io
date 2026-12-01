@@ -1,4 +1,4 @@
-/* JAST 진로상담 — main.js
+/* 자스트 진로상담 — main.js
    모바일 메뉴, 목차(TOC), 읽기 진행률, 맨 위로, 표 라벨 */
 (function () {
   "use strict";

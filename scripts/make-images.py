@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# JAST 진로상담 — OG 이미지(1200x630)와 apple-touch-icon(180x180) 생성
+# 자스트 진로상담 — OG 이미지(1200x630)와 apple-touch-icon(180x180) 생성
 from PIL import Image, ImageDraw, ImageFont
 
 SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf"
