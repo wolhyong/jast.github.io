@@ -1,0 +1,17 @@
+{%- assign _p = include.post -%}
+{%- assign _cat = _p.categories | first -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+<article class="post-row">
+  <a class="post-row__link" href="{{ _p.url | relative_url }}">
+    <span class="post-row__badge">{{ _catmeta.name | default: _cat }}</span>
+    <h3 class="post-row__title">{{ _p.title }}</h3>
+    {%- if _p.description %}
+    <p class="post-row__desc">{{ _p.description }}</p>
+    {%- endif %}
+    <span class="post-row__meta">
+      <time datetime="{{ _p.date | date_to_xmlschema }}">{{ _p.date | date: "%Y.%m.%d" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>약 {% include reading-time.html content=_p.content %}분</span>
+    </span>
+  </a>
+</article>

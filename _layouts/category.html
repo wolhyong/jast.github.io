@@ -25,9 +25,9 @@ layout: default
 
 <section class="section">
   <div class="wrapper">
-    <div class="card-grid">
+    <div class="post-list">
       {%- for post in _posts %}
-        {% include post-card.html post=post %}
+        {% include post-row.html post=post %}
       {%- endfor %}
     </div>
     {%- if _posts.size == 0 %}

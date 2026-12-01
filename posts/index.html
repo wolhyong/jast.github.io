@@ -15,9 +15,9 @@ eyebrow: "아카이브"
 
 <section class="section">
   <div class="wrapper">
-    <div class="card-grid">
+    <div class="post-list">
       {%- for post in site.posts %}
-        {% include post-card.html post=post %}
+        {% include post-row.html post=post %}
       {%- endfor %}
     </div>
   </div>
