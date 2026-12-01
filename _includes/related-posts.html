@@ -1,0 +1,22 @@
+{%- assign _cat = page.categories | first -%}
+{%- assign _pool = site.categories[_cat] -%}
+{%- assign _count = 0 -%}
+{%- for p in _pool -%}
+  {%- if p.url != page.url and _count < 3 -%}
+    {%- assign _count = _count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if _count > 0 %}
+<section class="related" aria-labelledby="related-title">
+  <h2 class="related__title" id="related-title">같은 주제의 글</h2>
+  <div class="related__grid">
+    {%- assign _shown = 0 -%}
+    {%- for p in _pool -%}
+      {%- if p.url != page.url and _shown < 3 -%}
+        {% include post-card.html post=p %}
+        {%- assign _shown = _shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif %}

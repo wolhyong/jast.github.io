@@ -1,0 +1,13 @@
+{%- if page.keypoints -%}
+<section class="keypoints" aria-labelledby="keypoints-title">
+  <h2 class="keypoints__title" id="keypoints-title">
+    {% include icon.html name="spark" size="17" %}
+    <span>이 글의 핵심</span>
+  </h2>
+  <ul class="keypoints__list">
+    {%- for point in page.keypoints %}
+    <li>{{ point }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

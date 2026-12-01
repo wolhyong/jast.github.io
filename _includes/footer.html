@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="wrapper site-footer__top">
+    <div class="site-footer__brand">
+      <a class="brand brand--footer" href="{{ '/' | relative_url }}">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__letter">J</span>
+          <span class="brand__dot"></span>
+        </span>
+        <span class="brand__text">
+          <strong class="brand__name">JAST</strong>
+          <span class="brand__sub">진로상담</span>
+        </span>
+      </a>
+      <p class="site-footer__desc">{{ site.tagline }}.<br>온라인 1:1 진로상담과 커리어 콘텐츠를 함께 운영합니다.</p>
+      <p class="site-footer__hours">상담 채널 {{ site.consult_hours }} (카카오톡 채널)</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label="카테고리">
+      <p class="site-footer__title">콘텐츠</p>
+      <ul>
+        {%- for cat in site.data.categories %}
+        <li><a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="JAST 안내">
+      <p class="site-footer__title">JAST</p>
+      <ul>
+        <li><a href="{{ '/about/' | relative_url }}">JAST 소개</a></li>
+        <li><a href="{{ '/contact/' | relative_url }}">상담 문의</a></li>
+        <li><a href="{{ '/disclaimer/' | relative_url }}">이용안내 및 면책</a></li>
+        <li><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__cta">
+      <p class="site-footer__title">1:1 진로상담</p>
+      <p class="site-footer__cta-text">정리되지 않은 고민도 괜찮습니다. 카카오톡 채널로 상황을 남겨 주세요.</p>
+      <a class="btn btn--kakao btn--sm" href="{{ site.kakao_url }}" target="_blank" rel="noopener">
+        {% include icon.html name="kakao" size="16" %}
+        <span>{{ site.kakao_label }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrapper site-footer__bottom">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
+    <p class="site-footer__notice">본 사이트의 글은 일반적인 정보 제공을 목적으로 하며, 개별 상황에 대한 진단·보증이 아닙니다.</p>
+  </div>
+</footer>

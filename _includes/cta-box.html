@@ -1,0 +1,17 @@
+{%- assign _cat = page.categories | first -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+{%- assign _title = include.title | default: "이 글의 내용이 지금 상황과 맞지 않는다면" -%}
+<section class="cta-box{{ include.modifier }}" aria-labelledby="cta-box-title">
+  <div class="cta-box__body">
+    <p class="cta-box__eyebrow">JAST 진로상담</p>
+    <h2 class="cta-box__title" id="cta-box-title">{{ _title }}</h2>
+    <p class="cta-box__text">{{ include.text | default: "글에서 다루지 못한 개인 상황은 1:1 상담에서 정리합니다. 전공·경력·희망 시점을 알려 주시면, 무엇부터 확인해야 하는지 함께 짚어 드립니다." }}</p>
+  </div>
+  <div class="cta-box__actions">
+    <a class="btn btn--kakao" href="{{ site.kakao_url }}" target="_blank" rel="noopener">
+      {% include icon.html name="kakao" size="18" %}
+      <span>{{ site.kakao_label }}</span>
+    </a>
+    <a class="cta-box__link" href="{{ '/contact/' | relative_url }}">상담 진행 방식 보기 {% include icon.html name="arrow" size="14" %}</a>
+  </div>
+</section>

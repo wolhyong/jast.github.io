@@ -1,13 +1,145 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Title</title>
-    <link rel="stylesheet" href="#">
-<head>
-<body>
-    <h1>title</h1>
-</body>
-</html>
+---
+layout: default
+title: "JAST 진로상담 — 전공과 경험을 다음 커리어의 언어로"
+description: "진로·직무 탐색, 취업·이직 전략, 진학·자격증, 상담 안내까지. JAST 진로상담이 공식 자료를 기준으로 정리하는 커리어 콘텐츠 허브입니다."
+body_class: "home"
+---
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrapper hero__inner">
+    <div class="hero__text">
+      <p class="hero__eyebrow">JAST 진로상담 · 온라인 1:1</p>
+      <h1 class="hero__title">전공과 경험을,<br><em>다음 커리어의 언어</em>로.</h1>
+      <p class="hero__lede">막연한 고민을 확인 가능한 질문으로 바꾸고, 공식 자료를 기준으로 선택지를 정리합니다. 진로 탐색부터 취업·이직, 진학·자격까지 한 곳에서 이어집니다.</p>
+      <div class="hero__actions">
+        <a class="btn btn--kakao" href="{{ site.kakao_url }}" target="_blank" rel="noopener">
+          {% include icon.html name="kakao" size="18" %}
+          <span>{{ site.kakao_label }}</span>
+        </a>
+        <a class="btn btn--ghost" href="{{ '/category/career-path/' | relative_url }}">
+          <span>진로·직무 탐색 글 보기</span>
+          {% include icon.html name="arrow" size="16" %}
+        </a>
+      </div>
+      <p class="hero__hours">카카오톡 채널 · {{ site.consult_hours }}</p>
+    </div>
+
+    <aside class="hero-card" aria-label="상담 진행 방식 요약">
+      <p class="hero-card__title">1:1 상담은 이렇게 진행됩니다</p>
+      <ol class="steps">
+        <li class="steps__item">
+          <span class="steps__no">01</span>
+          <span class="steps__body"><strong>상황 남기기</strong><span>전공·경력·고민을 카카오톡 채널로 보내 주세요.</span></span>
+        </li>
+        <li class="steps__item">
+          <span class="steps__no">02</span>
+          <span class="steps__body"><strong>기준 확인하기</strong><span>희망 직무와 조건을 공식 자료·채용 기준으로 확인합니다.</span></span>
+        </li>
+        <li class="steps__item">
+          <span class="steps__no">03</span>
+          <span class="steps__body"><strong>순서 정리하기</strong><span>다음 3개월에 할 일과 확인할 질문을 정리합니다.</span></span>
+        </li>
+      </ol>
+      <a class="hero-card__link" href="{{ '/about/' | relative_url }}">JAST 소개와 진행 방식 {% include icon.html name="arrow" size="15" %}</a>
+    </aside>
+  </div>
+
+  <div class="wrapper">
+    <ul class="hero-topics" aria-label="다루는 주제">
+      {%- for cat in site.data.categories %}
+      <li><a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrapper">
+    <header class="section-head">
+      <div>
+        <p class="section-head__eyebrow">최근 글</p>
+        <h2 class="section-head__title">지금 읽을 수 있는 글</h2>
+      </div>
+      <a class="section-head__more" href="{{ '/posts/' | relative_url }}">전체 글 보기 {% include icon.html name="arrow" size="15" %}</a>
+    </header>
+
+    <div class="card-grid card-grid--feature">
+      {%- for post in site.posts limit: 4 %}
+        {% include post-card.html post=post %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrapper">
+    <header class="section-head">
+      <div>
+        <p class="section-head__eyebrow">주제</p>
+        <h2 class="section-head__title">네 갈래로 정리한 커리어</h2>
+      </div>
+      <p class="section-head__note">각 주제는 공식 자료와 채용 기준을 확인한 뒤, 확인한 사실과 해석을 구분해 씁니다.</p>
+    </header>
+
+    <div class="cat-grid">
+      {%- for cat in site.data.categories %}
+      <a class="cat-card cat-card--{{ cat.slug }}" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
+        <span class="cat-card__no">0{{ forloop.index }}</span>
+        <span class="cat-card__title">{{ cat.name }}</span>
+        <span class="cat-card__headline">{{ cat.headline }}</span>
+        <span class="cat-card__desc">{{ cat.desc }}</span>
+        <span class="cat-card__more">글 보기 {% include icon.html name="arrow" size="14" %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrapper">
+    <div class="principles">
+      <div class="principles__intro">
+        <p class="section-head__eyebrow">JAST의 기준</p>
+        <h2 class="principles__title">상담은 결론을 대신 정하는 일이 아니라,<br>판단할 수 있게 만드는 일이라고 봅니다.</h2>
+        <p class="principles__text">그래서 상담에서도, 이 사이트의 글에서도 확인한 사실과 해석을 구분합니다. 확인되지 않은 전망이나 보장은 쓰지 않습니다.</p>
+        <a class="btn btn--outline" href="{{ '/about/' | relative_url }}">JAST 소개 보기 {% include icon.html name="arrow" size="15" %}</a>
+      </div>
+      <ul class="principles__list">
+        <li>
+          <span class="principles__icon">{% include icon.html name="book" size="20" %}</span>
+          <strong>공식 자료를 먼저 봅니다</strong>
+          <span>워크넷 직업정보, NCS, 커리어넷, 고용24 등 공개된 기준을 확인하고 출처를 남깁니다.</span>
+        </li>
+        <li>
+          <span class="principles__icon">{% include icon.html name="target" size="20" %}</span>
+          <strong>질문을 좁힙니다</strong>
+          <span>"무엇을 해야 하나"보다 "무엇을 확인해야 하나"로 바꿔 순서를 만듭니다.</span>
+        </li>
+        <li>
+          <span class="principles__icon">{% include icon.html name="chat" size="20" %}</span>
+          <strong>다음 행동까지 정리합니다</strong>
+          <span>상담이 끝난 뒤 혼자 움직일 수 있도록 확인할 것과 할 일을 남깁니다.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrapper">
+    <div class="consult-band">
+      <div class="consult-band__text">
+        <p class="consult-band__eyebrow">1:1 진로상담</p>
+        <h2 class="consult-band__title">정리되지 않은 고민 그대로 보내 주셔도 됩니다.</h2>
+        <p class="consult-band__desc">지금 상황과 궁금한 점을 카카오톡 채널에 남겨 주세요. 무엇부터 확인하면 좋을지 함께 짚어 드립니다.</p>
+      </div>
+      <div class="consult-band__actions">
+        <a class="btn btn--kakao btn--lg" href="{{ site.kakao_url }}" target="_blank" rel="noopener">
+          {% include icon.html name="kakao" size="20" %}
+          <span>{{ site.kakao_label }}</span>
+        </a>
+        <span class="consult-band__hours">{{ site.consult_hours }} · 카카오톡 채널</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+{%- assign _n = include.name -%}
+{%- assign _s = include.size | default: 18 -%}
+{%- case _n -%}
+{%- when "kakao" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2c-5 0-9 3.2-9 7.1 0 2.5 1.6 4.7 4 6l-.8 3.2c-.1.4.3.7.6.5l3.8-2.5c.5.1.9.1 1.4.1 5 0 9-3.2 9-7.3S17 3.2 12 3.2Z"/></svg>
+{%- when "calendar" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+{%- when "clock" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+{%- when "note" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19M8.5 12.5h7M8.5 16.5h5"/></svg>
+{%- when "arrow" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+{%- when "check" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.8 4.8L19.5 7"/></svg>
+{%- when "compass" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8 4.8-2Z"/></svg>
+{%- when "target" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+{%- when "book" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.2c2.6-.9 5.3-.9 8 0v13.6c-2.7-.9-5.4-.9-8 0V5.2Z"/><path d="M12 5.2c2.7-.9 5.4-.9 8 0v13.6c-2.6-.9-5.3-.9-8 0"/></svg>
+{%- when "chat" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4v-11Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+{%- when "badge" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-1.1 2.6.4 2.8-2.6 1.1-1.4 2.5-2.7-.8-2.7.8-1.4-2.5-2.6-1.1.4-2.8L4.2 9.3 6.5 7.7l.9-2.7 2.8.2L12 3.5Z"/><path d="M9 11.4l2 2 4-4"/></svg>
+{%- when "spark" -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z"/></svg>
+{%- else -%}
+<svg class="icon" width="{{ _s }}" height="{{ _s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/></svg>
+{%- endcase -%}
