@@ -1593,7 +1593,7 @@ p { margin: 0; }
   .cat-hero { padding: 36px 0 34px; }
 
   .breadcrumb__current { display: none; }
-  .breadcrumb__sep:last-of-type { display: none; }
+  .breadcrumb__sep:nth-last-child(2) { display: none; }
 
   .post { padding: 22px 0 64px; }
   .post-meta { gap: 10px 14px; }
