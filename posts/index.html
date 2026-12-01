@@ -1,0 +1,24 @@
+---
+layout: default
+title: "전체 글"
+description: "JAST 진로상담이 정리한 진로·직무 탐색, 취업·이직 전략, 진학·자격증, 상담 안내 글 전체 목록입니다."
+permalink: /posts/
+eyebrow: "아카이브"
+---
+<section class="page-header">
+  <div class="wrapper page-header__inner">
+    <p class="page-header__eyebrow">{{ page.eyebrow }}</p>
+    <h1 class="page-header__title">{{ page.title }}</h1>
+    <p class="page-header__lede">주제별로 정리한 글 목록입니다. 위의 카테고리 메뉴에서 주제별로 볼 수도 있습니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrapper">
+    <div class="card-grid">
+      {%- for post in site.posts %}
+        {% include post-card.html post=post %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

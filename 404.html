@@ -1,0 +1,29 @@
+---
+layout: default
+title: "페이지를 찾을 수 없습니다 (404)"
+description: "요청하신 페이지가 없거나 주소가 바뀌었습니다."
+permalink: /404.html
+---
+<section class="page-header">
+  <div class="wrapper page-header__inner">
+    <p class="page-header__eyebrow">404</p>
+    <h1 class="page-header__title">요청하신 페이지를 찾을 수 없습니다</h1>
+    <p class="page-header__lede">주소가 바뀌었거나, 아직 준비 중인 글일 수 있습니다. 아래에서 다시 찾아보세요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrapper">
+    <div class="cat-grid">
+      {%- for cat in site.data.categories %}
+      <a class="cat-card cat-card--{{ cat.slug }}" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">
+        <span class="cat-card__no">0{{ forloop.index }}</span>
+        <span class="cat-card__title">{{ cat.name }}</span>
+        <span class="cat-card__headline">{{ cat.headline }}</span>
+        <span class="cat-card__more">글 보기 {% include icon.html name="arrow" size="14" %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="empty-state"><a class="text-link" href="{{ '/' | relative_url }}">홈으로 돌아가기</a></p>
+  </div>
+</section>

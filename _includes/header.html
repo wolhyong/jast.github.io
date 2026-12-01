@@ -1,0 +1,38 @@
+<header class="site-header" id="site-header">
+  <div class="wrapper site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <span class="brand__letter">J</span>
+        <span class="brand__dot"></span>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">JAST</strong>
+        <span class="brand__sub">진로상담</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul class="site-nav__list">
+        {%- for cat in site.data.categories %}
+        <li>
+          <a class="site-nav__link{% if page.url contains cat.slug %} is-current{% endif %}" href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a>
+        </li>
+        {%- endfor %}
+        <li>
+          <a class="site-nav__link{% if page.url == '/about/' %} is-current{% endif %}" href="{{ '/about/' | relative_url }}">JAST 소개</a>
+        </li>
+      </ul>
+      <a class="btn btn--kakao btn--sm site-nav__cta" href="{{ site.kakao_url }}" target="_blank" rel="noopener">
+        {% include icon.html name="kakao" size="16" %}
+        <span>1:1 상담</span>
+      </a>
+    </nav>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle__bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </div>
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+</header>

@@ -1,0 +1,3 @@
+{%- assign _chars = include.content | strip_html | strip_newlines | replace: " ", "" | size -%}
+{%- assign _mins = _chars | divided_by: 500 -%}
+{%- if _mins < 1 -%}1{%- else -%}{{ _mins }}{%- endif -%}

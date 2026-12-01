@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- assign _cat = page.category -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+{%- assign _posts = site.categories[_cat] -%}
+{%- if _posts == nil -%}
+  {%- assign _posts = site.posts | slice: 0, 0 -%}
+{%- endif -%}
+
+<section class="cat-hero">
+  <div class="wrapper cat-hero__inner">
+    <nav class="breadcrumb breadcrumb--light" aria-label="현재 위치">
+      <a href="{{ '/' | relative_url }}">홈</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ _catmeta.name }}</span>
+    </nav>
+    <p class="cat-hero__eyebrow">카테고리</p>
+    <h1 class="cat-hero__title">{{ _catmeta.name }}</h1>
+    <p class="cat-hero__headline">{{ _catmeta.headline }}</p>
+    <p class="cat-hero__desc">{{ page.description | default: _catmeta.desc }}</p>
+    <p class="cat-hero__count">글 {{ _posts.size }}편</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrapper">
+    <div class="card-grid">
+      {%- for post in _posts %}
+        {% include post-card.html post=post %}
+      {%- endfor %}
+    </div>
+    {%- if _posts.size == 0 %}
+    <p class="empty-state">이 주제의 글을 준비하고 있습니다. 곧 첫 글을 올립니다.</p>
+    {%- endif %}
+
+    <div class="cat-cross">
+      <p class="cat-cross__title">다른 주제 보기</p>
+      <div class="cat-cross__links">
+        {%- for cat in site.data.categories %}
+          {%- if cat.slug != _cat %}
+          <a href="{{ '/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a>
+          {%- endif %}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrapper">
+    {% include cta-box.html title="이 주제에서 막히는 지점이 있다면" text="직무 탐색은 정보가 부족해서보다, 내 경험을 어떤 기준으로 읽어야 할지 몰라 멈추는 경우가 많습니다. 현재 상황을 알려 주시면 확인할 순서부터 정리해 드립니다." %}
+  </div>
+</section>

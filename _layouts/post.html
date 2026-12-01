@@ -1,0 +1,97 @@
+---
+layout: default
+---
+{%- assign _cat = page.categories | first -%}
+{%- assign _catmeta = site.data.categories | where: "slug", _cat | first -%}
+<article class="post">
+  <div class="wrapper post__wrapper">
+
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="{{ '/' | relative_url }}">홈</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      {%- if _catmeta -%}
+      <a href="{{ '/category/' | append: _cat | append: '/' | relative_url }}">{{ _catmeta.name }}</a>
+      {%- else -%}
+      <span>{{ _cat }}</span>
+      {%- endif -%}
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span class="breadcrumb__current" aria-current="page">{{ page.title | truncate: 30 }}</span>
+    </nav>
+
+    <header class="post-header">
+      <p class="post-badges">
+        {%- if _catmeta %}<span class="badge badge--{{ _cat }}">{{ _catmeta.name }}</span>{% endif -%}
+        {%- for tag in page.tags limit: 3 %}<span class="tag">#{{ tag }}</span>{%- endfor -%}
+      </p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="post-lede">{{ page.description }}</p>
+      {%- endif %}
+      <div class="post-meta">
+        <span class="post-meta__item">
+          {% include icon.html name="calendar" size="15" %}
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %m월 %d일" }}</time>
+        </span>
+        {%- if page.updated %}
+        <span class="post-meta__item">수정 {{ page.updated | date: "%Y.%m.%d" }}</span>
+        {%- endif %}
+        <span class="post-meta__item">
+          {% include icon.html name="clock" size="15" %}
+          <span>약 {% include reading-time.html content=page.content %}분</span>
+        </span>
+        <span class="post-meta__item post-meta__author">{{ site.author.name }}</span>
+      </div>
+    </header>
+
+    {% include keypoints.html %}
+    {% include ad.html slot="post_top" %}
+
+    <div class="post-layout">
+      <div class="post-main">
+        <div class="prose" id="post-content">
+          {{ content }}
+        </div>
+
+        {% include ad.html slot="post_bottom" %}
+        {% include cta-box.html %}
+
+        {%- if page.previous or page.next %}
+        <nav class="post-nav" aria-label="이전 글과 다음 글">
+          {%- if page.previous %}
+          <a class="post-nav__item" href="{{ page.previous.url | relative_url }}">
+            <span class="post-nav__label">이전 글</span>
+            <strong>{{ page.previous.title }}</strong>
+          </a>
+          {%- endif %}
+          {%- if page.next %}
+          <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}">
+            <span class="post-nav__label">다음 글</span>
+            <strong>{{ page.next.title }}</strong>
+          </a>
+          {%- endif %}
+        </nav>
+        {%- endif %}
+
+        {% include related-posts.html %}
+      </div>
+
+      <aside class="post-side" aria-label="글 보조 정보">
+        <nav class="toc" id="post-toc" aria-label="목차" hidden>
+          <p class="toc__title" data-toc-toggle role="button" tabindex="0" aria-expanded="true">
+            {% include icon.html name="note" size="16" %}<span>이 글의 목차</span><span class="toc__caret" aria-hidden="true"></span>
+          </p>
+          <ol class="toc__list" id="post-toc-list"></ol>
+        </nav>
+
+        <div class="side-cta">
+          <p class="side-cta__title">혼자 정리하기 어렵다면</p>
+          <p class="side-cta__text">카카오톡 채널로 1:1 진로상담을 받을 수 있습니다.</p>
+          <a class="btn btn--kakao btn--sm btn--block" href="{{ site.kakao_url }}" target="_blank" rel="noopener">
+            {% include icon.html name="kakao" size="16" %}
+            <span>1:1 상담 문의</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
