@@ -88,4 +88,3 @@ exclude:
   - node_modules
   - .jekyll-cache
   - scripts
-  - preview.html
