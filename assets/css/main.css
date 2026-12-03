@@ -1615,7 +1615,9 @@ p { margin: 0; }
 
   .post-nav { grid-template-columns: minmax(0, 1fr); }
 
-  .prose table { display: block; overflow-x: auto; white-space: nowrap; }
+  .prose table { display: block; overflow-x: auto; white-space: normal; }
+  .prose table th,
+  .prose table td { min-width: 92px; }
 
   .to-top { right: 14px; bottom: 16px; }
 }
